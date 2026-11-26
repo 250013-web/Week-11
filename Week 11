@@ -1,0 +1,226 @@
+#include <iostream>
+using namespace std;
+
+int search(const int nums[], int n, int target);
+
+int main() {
+ int nums[10000], n, target;
+ cin >> n;
+ for (int i=0; i<n; i++) {
+  cin >> nums[i];
+ }
+ for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) {
+   if (nums[i] > nums[j]) {
+    int temp = nums[i];
+    nums[i] = nums[j];
+    nums[j] = temp;
+   }
+  }
+ }
+
+ cin >> target;
+ cout << search(nums, n, target);
+    return 0;
+}
+int search(const int nums[], int n, int target){
+ int lo = 0;
+ int hi = n-1;
+ int count = 0;
+while (lo < hi) {
+  int mid = lo + (hi - lo)/2;
+  if (nums[mid] == target) {
+   count++;
+  }
+  else if (nums[mid] < target) {
+   lo = mid+1;
+  }
+  else {
+   hi = mid-1;
+  }
+ }
+ if (lo > hi) return -1;
+ return count;
+}
+/*
+ * Problem 1
+#include <iostream>
+using namespace std;
+
+int main() {
+ int a[2000], n, x;
+ cin >> n;
+ for (int i = 0; i < n; i++) {
+  cin >> a[i];
+ }
+ cin >> x;
+
+ int count = 0;
+ for (int i = 0; i < n; i++) {
+  if (a[i]==x) count++;
+ }
+
+ cout << count;
+    return 0;
+}
+*/
+
+/*
+ * Problem 2
+#include <iostream>
+using namespace std;
+
+int main() {
+ int a[100], n;
+ cin >> n;
+ for (int i = 0; i < n; i++) {
+  cin >> a[i];
+ }
+ int altitude = 0;
+ int mx = 0;
+ for (int i = 0; i < n; i++) {
+  altitude += a[i];
+  if (altitude >= mx)
+   mx = altitude;
+ }
+ cout << mx;
+    return 0;
+}
+*/
+
+/*
+ * Problem 3
+#include <iostream>
+using namespace std;
+
+void shuffle(const int nums[], int n, int result[]);
+
+int main() {
+ int nums[500], result[500], n;
+ cin >> n;
+ for (int i = 0; i < 2*n; i++) {
+  cin >> nums[i];
+ }
+ for (int i = 0; i < n; i++) {
+  result[i] = nums[n + i];
+ }
+ shuffle(nums, n, result);
+    return 0;
+}
+void shuffle(const int nums[], int n, int result[]) {
+ for (int i = 0; i < n; i++) {
+  cout << nums[i] << " " << result[i] << " ";
+ }
+*/
+
+/*
+ * Problem 4
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+void reverseString(char s[], int n);
+
+int main() {
+ char s[100000];
+ int n;
+ cin.getline(s, 100000); // cin >> s;
+ n = strlen(s);
+ reverseString(s, n);
+ for (int i=0; i<n; i++) {
+  cout << s[i]; // cout << s;
+ }
+    return 0;
+}
+void reverseString(char s[], int n){
+ for (int i = 0; i < n; i++) {
+  char temp = s[i];
+  s[i] = s[n-1-i];
+  s[n-1-i] = temp;
+ }
+}
+*/
+
+/*
+ * Problem 5
+#include <iostream>
+using namespace std;
+
+int search(const int nums[], int n, int target);
+
+int main() {
+ int nums[10000], n, target;
+ cin >> n;
+ for (int i=0; i<n; i++) {
+  cin >> nums[i];
+ }
+ cin >> target;
+ cout << search(nums, n, target);
+    return 0;
+}
+int search(const int nums[], int n, int target){
+ int lo = 0;
+ int hi = n-1;
+while (lo < hi) {
+  int mid = lo + (hi - lo)/2;
+  if (nums[mid] == target) {
+   return mid;
+  }
+  else if (nums[mid] < target) {
+   lo = mid+1;
+  }
+  else {
+   hi = mid-1;
+  }
+ }
+ if (lo > hi) return -1;
+}
+*/
+
+/*
+ * Problem 1 (changed one)
+#include <iostream>
+using namespace std;
+
+int search(const int nums[], int n, int target);
+
+int main() {
+ int nums[10000], n, target;
+ cin >> n;
+ for (int i=0; i<n; i++) {
+  cin >> nums[i];
+ }
+ for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) {
+   if (nums[i] > nums[j]) {
+    int temp = nums[i];
+    nums[i] = nums[j];
+    nums[j] = temp;
+   }
+  }
+ }
+
+ cin >> target;
+ cout << search(nums, n, target);
+    return 0;
+}
+int search(const int nums[], int n, int target){
+ int lo = 0;
+ int hi = n-1;
+ int count = 0;
+while (lo < hi) {
+  int mid = lo + (hi - lo)/2;
+  if (nums[mid] == target) {
+   count++;
+  }
+  else if (nums[mid] < target) {
+   lo = mid+1;
+  }
+  else {
+   hi = mid-1;
+  }
+ }
+ if (lo > hi) return -1;
+ return count;
+}
+*/
